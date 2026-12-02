@@ -417,6 +417,7 @@ sql/              Supabase SQL Editor에 복사해 쓰는 SQL
                   03_test_pagination.sql 페이지 넘김 시험용 메뉴 추가/삭제
                   04_mypage_setup.sql   찜·스탬프 표, 사진 저장소, 탈퇴 함수, 메뉴 읽기 권한 (처음 1번)
                   05_stamps_admin.sql   사장님용 스탬프 적립·쿠폰 사용 (블록별로 골라 실행)
+                  06_iced_tea.sql       아이스티 사진·설명 채우기 (가격·순서는 그대로)
 images/           웹용 사진
 images/originals/ 원본 사진 (사이트에서 사용하지 않음)
 skill.md          이 가이드
