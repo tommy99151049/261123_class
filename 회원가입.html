@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FBF9F4">
+  <title>회원가입 | MELLOW BEAN</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-body">
+
+  <header class="auth-header">
+    <a href="index.html" class="auth-header__logo">Mellow Bean</a>
+    <a href="index.html" class="auth-header__back">← 메인으로</a>
+  </header>
+
+  <main class="auth">
+    <div class="auth__visual">
+      <img src="images/pour-over-brewing.jpg" alt="구리 주전자로 핸드드립 커피를 내리는 모습">
+      <p class="auth__quote">멜로우빈의 새 단골이<br>되어 주세요</p>
+    </div>
+
+    <section class="auth__panel">
+      <div class="auth__card">
+        <h1 class="auth__title">
+          <span class="auth__title-en">Join</span>
+          <span class="auth__title-ko">회원가입</span>
+        </h1>
+        <p class="auth__lead">이메일 하나로 간단하게 가입할 수 있어요.</p>
+
+        <form id="signupForm" novalidate>
+          <div class="field">
+            <label class="field__label" for="name">이름 (닉네임)</label>
+            <input class="field__input" id="name" name="name" type="text"
+                   autocomplete="nickname" maxlength="20" placeholder="예: 멜로우" required>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="email">이메일 (아이디)</label>
+            <input class="field__input" id="email" name="email" type="email"
+                   autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+            <p class="field__hint">로그인할 때 아이디로 사용합니다.</p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="password">비밀번호</label>
+            <div class="field__pw">
+              <input class="field__input" id="password" name="password" type="password"
+                     autocomplete="new-password" minlength="8" placeholder="8자 이상" required
+                     aria-describedby="passwordHint">
+              <button class="field__toggle" type="button" data-toggle-password="password"
+                      aria-label="비밀번호 보기" aria-pressed="false">보기</button>
+            </div>
+            <p class="field__hint" id="passwordHint">8자 이상, 영문과 숫자를 섞으면 더 안전해요.</p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="passwordConfirm">비밀번호 확인</label>
+            <div class="field__pw">
+              <input class="field__input" id="passwordConfirm" name="passwordConfirm" type="password"
+                     autocomplete="new-password" placeholder="비밀번호를 한 번 더" required>
+              <button class="field__toggle" type="button" data-toggle-password="passwordConfirm"
+                      aria-label="비밀번호 보기" aria-pressed="false">보기</button>
+            </div>
+          </div>
+
+          <p class="form-message" id="formMessage" role="alert" hidden></p>
+
+          <button class="btn btn--block" type="submit">가입하기</button>
+        </form>
+
+        <!-- 이메일 인증이 필요할 때 보여주는 안내 -->
+        <div class="auth__done" id="signupDone" tabindex="-1" hidden>
+          <p class="auth__done-icon" aria-hidden="true">✉</p>
+          <h2 class="auth__done-title">인증 메일을 보냈어요</h2>
+          <p class="auth__done-text">
+            <strong id="signupDoneEmail"></strong> 메일함에서<br>
+            인증 링크를 눌러 가입을 마친 뒤 로그인해 주세요.
+          </p>
+          <p class="field__hint">메일이 안 보이면 스팸함도 확인해 주세요.</p>
+          <a class="btn btn--block" href="로그인.html">로그인하러 가기</a>
+        </div>
+
+        <p class="auth__switch">
+          이미 회원이신가요?
+          <a href="로그인.html">로그인</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/signup.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FBF9F4">
+  <title>마이페이지 | MELLOW BEAN</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/mypage.css">
+</head>
+<body class="auth-body">
+
+  <header class="auth-header">
+    <a href="index.html" class="auth-header__logo">Mellow Bean</a>
+    <a href="index.html" class="auth-header__back">← 메인으로</a>
+  </header>
+
+  <p class="mypage-loading" id="mypageLoading">불러오는 중…</p>
+
+  <main class="mypage" id="mypage" hidden>
+
+    <!-- 왼쪽: 프로필 + 메뉴 -->
+    <aside class="mypage__side">
+      <div class="profile-card">
+        <div class="avatar avatar--lg" id="profileAvatar" aria-hidden="true"></div>
+        <div class="profile-card__text">
+          <p class="profile-card__name" id="profileName"></p>
+          <p class="profile-card__email" id="profileEmail"></p>
+          <p class="profile-card__meta">
+            <span class="badge" id="profileProvider"></span>
+            <span id="profileJoined"></span>
+          </p>
+        </div>
+      </div>
+
+      <nav class="mypage__tabs" aria-label="마이페이지 메뉴">
+        <a class="mypage__tab" href="#favorites" data-tab="favorites">
+          <span>찜한 메뉴</span><span class="mypage__count" id="favCount">0</span>
+        </a>
+        <a class="mypage__tab" href="#stamps" data-tab="stamps">
+          <span>스탬프</span><span class="mypage__count" id="stampCount">0</span>
+        </a>
+        <a class="mypage__tab" href="#profile" data-tab="profile">
+          <span>내 정보 수정</span>
+        </a>
+      </nav>
+
+      <div class="mypage__account">
+        <button class="link-btn" type="button" id="logoutBtn">로그아웃</button>
+        <span aria-hidden="true">·</span>
+        <button class="link-btn link-btn--danger" type="button" id="withdrawBtn">회원 탈퇴</button>
+      </div>
+    </aside>
+
+    <!-- 오른쪽: 선택한 내용 -->
+    <div class="mypage__content">
+
+      <!-- 찜한 메뉴 -->
+      <section class="panel" id="panel-favorites" data-panel="favorites" aria-labelledby="title-favorites">
+        <h1 class="panel__title" id="title-favorites">
+          <span class="panel__title-en">Favorites</span>
+          <span class="panel__title-ko">찜한 메뉴</span>
+        </h1>
+        <p class="menu-status" id="favStatus" hidden></p>
+        <ul class="menu-grid menu-grid--fav" id="favGrid"></ul>
+        <div class="empty" id="favEmpty" hidden>
+          <p class="empty__icon" aria-hidden="true">♡</p>
+          <p class="empty__text">아직 찜한 메뉴가 없어요.<br>마음에 드는 메뉴의 ♡를 눌러 보세요.</p>
+          <a class="btn" href="index.html#menu">메뉴 보러 가기</a>
+        </div>
+      </section>
+
+      <!-- 스탬프 -->
+      <section class="panel" id="panel-stamps" data-panel="stamps" aria-labelledby="title-stamps" hidden>
+        <h1 class="panel__title" id="title-stamps">
+          <span class="panel__title-en">Stamps</span>
+          <span class="panel__title-ko">스탬프</span>
+        </h1>
+
+        <div class="stamp-card">
+          <div class="stamp-card__head">
+            <p class="stamp-card__brand">Mellow Bean</p>
+            <p class="stamp-card__rule">스탬프 10개 = 음료 1잔</p>
+          </div>
+          <ol class="stamp-grid" id="stampGrid" aria-label="스탬프 카드"></ol>
+          <p class="stamp-card__msg" id="stampMsg"></p>
+        </div>
+
+        <dl class="stamp-stats">
+          <div class="stamp-stats__item">
+            <dt>지금까지 적립</dt>
+            <dd><span id="stampTotal">0</span>개</dd>
+          </div>
+          <div class="stamp-stats__item">
+            <dt>무료 쿠폰 사용</dt>
+            <dd><span id="stampRedeemed">0</span>회</dd>
+          </div>
+        </dl>
+
+        <h2 class="panel__sub">적립 내역</h2>
+        <p class="menu-status" id="stampStatus" hidden></p>
+        <ul class="stamp-history" id="stampHistory"></ul>
+        <p class="stamp-history__empty" id="stampEmpty" hidden>아직 적립 내역이 없어요. 매장에서 음료를 주문하면 스탬프를 찍어 드려요.</p>
+      </section>
+
+      <!-- 내 정보 수정 -->
+      <section class="panel" id="panel-profile" data-panel="profile" aria-labelledby="title-profile" hidden>
+        <h1 class="panel__title" id="title-profile">
+          <span class="panel__title-en">Profile</span>
+          <span class="panel__title-ko">내 정보 수정</span>
+        </h1>
+
+        <div class="settings-block">
+          <h2 class="settings-block__title">프로필 사진</h2>
+          <div class="avatar-edit">
+            <div class="avatar avatar--xl" id="avatarPreview" aria-hidden="true"></div>
+            <div class="avatar-edit__actions">
+              <label class="btn btn--sm" for="avatarInput">사진 바꾸기</label>
+              <input class="visually-hidden" type="file" id="avatarInput" accept="image/jpeg,image/png,image/webp">
+              <button class="btn btn--sm btn--outline" type="button" id="avatarRemove">사진 삭제</button>
+              <p class="field__hint">jpg, png, webp · 2MB 이하</p>
+            </div>
+          </div>
+          <p class="form-message" id="avatarMessage" role="status" hidden></p>
+        </div>
+
+        <form class="settings-block" id="nameForm" novalidate>
+          <h2 class="settings-block__title">이름 (닉네임)</h2>
+          <div class="field">
+            <label class="field__label visually-hidden" for="nameInput">이름 (닉네임)</label>
+            <input class="field__input" id="nameInput" type="text" maxlength="20" autocomplete="nickname" required>
+          </div>
+          <p class="form-message" id="nameMessage" role="status" hidden></p>
+          <button class="btn btn--sm" type="submit">이름 저장</button>
+        </form>
+
+        <form class="settings-block" id="passwordForm" novalidate>
+          <h2 class="settings-block__title">비밀번호 변경</h2>
+          <div id="passwordFields">
+            <div class="field">
+              <label class="field__label" for="newPassword">새 비밀번호</label>
+              <div class="field__pw">
+                <input class="field__input" id="newPassword" type="password" autocomplete="new-password"
+                       minlength="8" placeholder="8자 이상" required>
+                <button class="field__toggle" type="button" data-toggle-password="newPassword"
+                        aria-label="비밀번호 보기" aria-pressed="false">보기</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="newPasswordConfirm">새 비밀번호 확인</label>
+              <div class="field__pw">
+                <input class="field__input" id="newPasswordConfirm" type="password" autocomplete="new-password"
+                       placeholder="한 번 더 입력" required>
+                <button class="field__toggle" type="button" data-toggle-password="newPasswordConfirm"
+                        aria-label="비밀번호 보기" aria-pressed="false">보기</button>
+              </div>
+            </div>
+            <p class="form-message" id="passwordMessage" role="status" hidden></p>
+            <button class="btn btn--sm" type="submit">비밀번호 변경</button>
+          </div>
+          <p class="settings-block__note" id="passwordSocial" hidden></p>
+        </form>
+
+        <div class="settings-block">
+          <h2 class="settings-block__title">이메일 (아이디)</h2>
+          <p class="readonly" id="emailReadonly"></p>
+          <p class="field__hint">이메일은 바꿀 수 없어요.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 메뉴 상세 팝업 (메인 화면과 같은 모양) -->
+  <dialog class="menu-modal" id="menuModal" aria-labelledby="menuModalName">
+    <button class="menu-modal__close" id="menuModalClose" type="button" aria-label="닫기">×</button>
+    <div class="menu-modal__inner">
+      <div class="menu-modal__image" id="menuModalImage"></div>
+      <div class="menu-modal__body">
+        <p class="menu-modal__en" id="menuModalEn"></p>
+        <h3 class="menu-modal__name" id="menuModalName"></h3>
+        <p class="menu-modal__desc" id="menuModalDesc"></p>
+        <p class="menu-modal__detail" id="menuModalDetail"></p>
+        <div class="menu-modal__footer">
+          <p class="menu-modal__price" id="menuModalPrice"></p>
+          <div id="menuModalFav"></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 회원 탈퇴 확인 창 -->
+  <dialog class="confirm-dialog" id="withdrawDialog" aria-labelledby="withdrawTitle">
+    <form method="dialog">
+      <h2 class="confirm-dialog__title" id="withdrawTitle">정말 탈퇴할까요?</h2>
+      <p class="confirm-dialog__text">
+        찜 목록, 스탬프, 프로필 사진이 모두 삭제되고<br>되돌릴 수 없어요.
+      </p>
+      <div class="confirm-dialog__actions">
+        <button class="btn btn--sm btn--outline" value="cancel">취소</button>
+        <button class="btn btn--sm btn--danger" value="confirm">탈퇴하기</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/mypage.js"></script>
+</body>
+</html>

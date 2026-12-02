@@ -1,0 +1,459 @@
+/* =========================================================
+   MELLOW BEAN — auth.css (로그인.html, 회원가입.html 전용)
+   색·글꼴·여백 변수는 style.css의 :root를 그대로 사용
+   ========================================================= */
+
+.auth-body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+}
+
+/* ---------- 상단 바 ---------- */
+.auth-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding: 0 max(var(--gutter), env(safe-area-inset-right)) 0 max(var(--gutter), env(safe-area-inset-left));
+}
+
+.auth-header__logo {
+  font-family: var(--font-hand-en);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.auth-header__back {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  padding: 10px 0;
+  transition: color 0.3s var(--ease);
+}
+
+@media (hover: hover) {
+  .auth-header__back:hover {
+    color: var(--color-accent-dark);
+  }
+}
+
+/* ---------- 본문: 왼쪽 사진 + 오른쪽 입력 ---------- */
+.auth {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--gutter) var(--gutter);
+}
+
+.auth__visual {
+  position: relative;
+  min-height: 520px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.auth__visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.auth__visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--color-overlay), transparent 60%);
+}
+
+.auth__quote {
+  position: absolute;
+  left: 36px;
+  right: 36px;
+  bottom: 32px;
+  z-index: 1;
+  font-family: var(--font-hand-ko);
+  font-size: 28px;
+  line-height: 1.4;
+  color: var(--color-white);
+  text-shadow: var(--text-shadow-photo);
+}
+
+.auth__panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.auth__card {
+  width: 100%;
+  max-width: 400px;
+  animation: authIn 0.6s ease-out backwards;
+}
+
+@keyframes authIn {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+/* ---------- 제목 ---------- */
+.auth__title {
+  display: flex;
+  flex-direction: column;
+  font-weight: inherit;
+}
+
+.auth__title-en {
+  font-family: var(--font-hand-en);
+  font-size: clamp(44px, 6vw, 56px);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--color-accent-dark);
+}
+
+.auth__title-ko {
+  font-size: 20px;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.auth__lead {
+  font-size: 15px;
+  color: var(--color-text-muted);
+  margin: 8px 0 32px;
+}
+
+/* ---------- 입력칸 ---------- */
+.field {
+  margin-bottom: 18px;
+}
+
+.field__label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.field__input {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background-color: var(--color-white);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 16px; /* 16px 미만이면 아이폰이 입력할 때 화면을 확대함 */
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.field__input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.6;
+}
+
+.field__input:focus {
+  outline: none;
+  border-color: var(--color-accent-dark);
+  box-shadow: var(--focus-ring);
+}
+
+.field__input[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.field__hint {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* 비밀번호 칸 + '보기' 버튼 */
+.field__pw {
+  position: relative;
+}
+
+.field__pw .field__input {
+  padding-right: 72px;
+}
+
+.field__toggle {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  min-width: 60px;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-accent-dark);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* ---------- 안내 / 오류 문구 ---------- */
+.form-message {
+  margin: 4px 0 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-error);
+  background-color: var(--color-error-bg);
+}
+
+.form-message.is-success {
+  color: var(--color-accent-dark);
+  background-color: var(--color-bg-alt);
+}
+
+.form-message[hidden] {
+  display: none;
+}
+
+/* ---------- 버튼 ---------- */
+.btn--block {
+  display: block;
+  width: 100%;
+  height: 52px;
+  padding: 0;
+  margin-top: 8px;
+  border: 0;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 52px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.btn--block:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.auth__switch {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.auth__switch a {
+  margin-left: 6px;
+  font-weight: 700;
+  color: var(--color-accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- 소셜 로그인 ---------- */
+/* 각 회사가 정한 공식 색 (바꾸지 않음) */
+:root {
+  --brand-kakao-bg: #FEE500;
+  --brand-kakao-fg: #191919;
+  --brand-google-bg: #FFFFFF;
+  --brand-naver-bg: #03C75A;
+  --brand-naver-fg: #FFFFFF;
+}
+
+.social {
+  margin-top: 32px;
+}
+
+/* 양옆에 선이 있는 '또는 간편 로그인' */
+.social__divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.social__divider::before,
+.social__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+.social__list {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 22px;
+}
+
+.social__list li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.social__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.social__btn svg {
+  width: 26px;
+  height: 26px;
+}
+
+.social__btn--kakao {
+  background-color: var(--brand-kakao-bg);
+  color: var(--brand-kakao-fg);
+}
+
+.social__btn--kakao svg {
+  width: 28px;
+  height: 28px;
+}
+
+.social__btn--google {
+  background-color: var(--brand-google-bg);
+  border: 1px solid var(--color-border);
+}
+
+.social__btn--google svg {
+  width: 24px;
+  height: 24px;
+}
+
+.social__btn--naver {
+  background-color: var(--brand-naver-bg);
+  color: var(--brand-naver-fg);
+}
+
+.social__btn--naver svg {
+  width: 20px;
+  height: 20px;
+}
+
+.social__btn:focus-visible {
+  outline: 2px solid var(--color-accent-dark);
+  outline-offset: 3px;
+}
+
+.social__btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@media (hover: hover) {
+  .social__btn:not(:disabled):hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+  }
+}
+
+.social__label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* ---------- 가입 완료(메일 인증) 안내 ---------- */
+.auth__done {
+  text-align: center;
+  padding: 8px 0;
+}
+
+.auth__done[hidden] {
+  display: none;
+}
+
+.auth__done:focus {
+  outline: none;
+}
+
+.auth__done-icon {
+  font-size: 44px;
+  line-height: 1;
+  color: var(--color-accent-dark);
+}
+
+.auth__done-title {
+  margin: 12px 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.auth__done-text {
+  color: var(--color-text-muted);
+  margin-bottom: 8px;
+}
+
+.auth__done-text strong {
+  color: var(--color-text);
+  word-break: break-all;
+}
+
+.auth__done .btn--block {
+  margin-top: 24px;
+}
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 1024px) {
+  .auth {
+    grid-template-columns: 1fr 1.1fr;
+  }
+
+  .auth__quote {
+    font-size: 24px;
+    left: 28px;
+    bottom: 24px;
+  }
+}
+
+/* 모바일: 사진은 숨기고 입력칸만 */
+@media (max-width: 768px) {
+  .auth {
+    grid-template-columns: 1fr;
+    padding-bottom: 0;
+  }
+
+  .auth__visual {
+    display: none;
+  }
+
+  .auth__panel {
+    align-items: flex-start;
+    padding: 24px 0 56px;
+  }
+
+  .auth__lead {
+    margin-bottom: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth__card {
+    animation: none;
+  }
+}

@@ -1,0 +1,729 @@
+/* =========================================================
+   MELLOW BEAN — mypage.css (마이페이지.html 전용)
+   style.css + auth.css 다음에 불러옴
+   ========================================================= */
+
+:root {
+  --stamp-line: rgba(251, 249, 244, 0.45);  /* 스탬프 빈 칸 점선 (크림 반투명) */
+  --stamp-text: rgba(251, 249, 244, 0.75);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mypage-loading {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  color: var(--color-text-muted);
+}
+
+.mypage-loading[hidden],
+.mypage[hidden] {
+  display: none;
+}
+
+/* ---------- 전체 배치: 왼쪽 260px + 오른쪽 ---------- */
+.mypage {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+  width: 100%;
+  max-width: calc(var(--max-width) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 16px var(--gutter) 96px;
+}
+
+/* ---------- 왼쪽: 프로필 + 메뉴 ---------- */
+.mypage__side {
+  position: sticky;
+  top: 24px;
+  padding: 28px 20px 20px;
+  border-radius: var(--radius);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow);
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: var(--color-bg-alt);
+  color: var(--color-accent-dark);
+  font-weight: 700;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar--lg {
+  width: 96px;
+  height: 96px;
+  font-size: 38px;
+}
+
+.avatar--xl {
+  width: 112px;
+  height: 112px;
+  font-size: 44px;
+}
+
+.profile-card__name {
+  margin-top: 14px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+.profile-card__email {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  word-break: break-all;
+}
+
+.profile-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg-alt);
+  color: var(--color-accent-dark);
+  font-weight: 500;
+}
+
+/* 메뉴 (탭) */
+.mypage__tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 24px;
+}
+
+.mypage__tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.mypage__tab[aria-current="true"] {
+  background-color: var(--color-bg-alt);
+  color: var(--color-accent-dark);
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .mypage__tab:not([aria-current="true"]):hover {
+    background-color: var(--color-bg);
+  }
+}
+
+.mypage__count {
+  min-width: 24px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  font-size: 12px;
+  line-height: 22px;
+  text-align: center;
+}
+
+.mypage__account {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.link-btn {
+  min-height: 40px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .link-btn:hover {
+    color: var(--color-text);
+  }
+
+  .link-btn--danger:hover {
+    color: var(--color-error);
+  }
+}
+
+/* ---------- 오른쪽: 내용 ---------- */
+.panel[hidden] {
+  display: none;
+}
+
+.panel {
+  animation: panelIn 0.4s ease-out;
+}
+
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+.panel__title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 28px;
+  font-weight: inherit;
+}
+
+.panel__title-en {
+  font-family: var(--font-hand-en);
+  font-size: clamp(40px, 6vw, 52px);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-accent-dark);
+}
+
+.panel__title-ko {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.panel__sub {
+  margin: 40px 0 12px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* ---------- 찜한 메뉴 ---------- */
+.menu-grid--fav {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.menu-card.is-unavailable {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.empty {
+  padding: 56px 24px;
+  border-radius: var(--radius);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.empty[hidden] {
+  display: none;
+}
+
+.empty__icon {
+  font-size: 44px;
+  line-height: 1;
+  color: var(--color-heart);
+}
+
+.empty__text {
+  margin: 14px 0 24px;
+  color: var(--color-text-muted);
+}
+
+/* ---------- 스탬프 카드 ---------- */
+.stamp-card {
+  padding: 28px 32px 26px;
+  border-radius: 20px;
+  background-color: var(--color-accent-dark);
+  color: var(--color-bg);
+  box-shadow: var(--shadow-hover);
+}
+
+.stamp-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.stamp-card__brand {
+  font-family: var(--font-hand-en);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stamp-card__rule {
+  font-size: 13px;
+  color: var(--stamp-text);
+}
+
+.stamp-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin: 24px 0 20px;
+  list-style: none;
+}
+
+.stamp {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 2px dashed var(--stamp-line);
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--stamp-text);
+}
+
+.stamp.is-reward {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.stamp.is-filled {
+  border: 2px solid var(--color-bg);
+  background-color: var(--color-bg);
+  color: var(--color-accent-dark);
+  animation: stampIn 0.4s ease-out backwards;
+}
+
+.stamp.is-filled svg {
+  width: 52%;
+  height: 52%;
+}
+
+.stamp.is-filled ellipse {
+  fill: currentColor;
+}
+
+.stamp.is-filled path {
+  fill: none;
+  stroke: var(--color-bg);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+@keyframes stampIn {
+  from { transform: scale(0.6); opacity: 0; }
+}
+
+.stamp-card__msg {
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.stamp-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.stamp-stats__item {
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow);
+}
+
+.stamp-stats__item dt {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.stamp-stats__item dd {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.stamp-history {
+  border-radius: var(--radius);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.stamp-history:empty {
+  display: none;
+}
+
+.stamp-history__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--color-bg-alt);
+}
+
+.stamp-history__item:last-child {
+  border-bottom: 0;
+}
+
+.stamp-history__date {
+  display: block;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.stamp-history__name {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.stamp-history__amount {
+  font-weight: 700;
+  color: var(--color-accent-dark);
+  white-space: nowrap;
+}
+
+.stamp-history__item.is-redeem .stamp-history__amount {
+  color: var(--color-heart);
+}
+
+.stamp-history__empty {
+  padding: 24px 20px;
+  border-radius: var(--radius);
+  background-color: var(--color-white);
+  font-size: 14px;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.stamp-history__empty[hidden] {
+  display: none;
+}
+
+/* ---------- 내 정보 수정 ---------- */
+.settings-block {
+  margin-bottom: 20px;
+  padding: 26px 28px;
+  border-radius: var(--radius);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow);
+}
+
+.settings-block__title {
+  margin-bottom: 16px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.settings-block__note {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.settings-block .field {
+  max-width: 420px;
+}
+
+.settings-block .form-message {
+  max-width: 420px;
+}
+
+.avatar-edit {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.avatar-edit__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar-edit__actions .field__hint {
+  flex-basis: 100%;
+  margin-top: 0;
+}
+
+.avatar-edit + .form-message {
+  margin-top: 16px;
+}
+
+/* input[type=file]을 숨겨도 label(사진 바꾸기)에 키보드 초점 표시 */
+.avatar-edit__actions input:focus-visible + .btn,
+.avatar-edit__actions label:has(+ input:focus-visible) {
+  outline: 2px solid var(--color-accent-dark);
+  outline-offset: 3px;
+}
+
+.readonly {
+  max-width: 420px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
+  word-break: break-all;
+}
+
+/* 작은 버튼 */
+.btn--sm {
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 22px;
+  border: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn--sm:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.btn--outline {
+  border: 1px solid var(--color-accent);
+  background-color: transparent;
+  color: var(--color-accent-dark);
+}
+
+.btn--danger {
+  background-color: var(--color-error);
+}
+
+@media (hover: hover) {
+  .btn--outline:hover {
+    background-color: var(--color-bg-alt);
+  }
+
+  .btn--danger:hover {
+    background-color: var(--color-error);
+    filter: brightness(0.92);
+  }
+}
+
+/* ---------- 탈퇴 확인 창 ---------- */
+.confirm-dialog {
+  width: min(420px, calc(100% - 32px));
+  margin: auto;
+  padding: 32px 28px 26px;
+  border: 0;
+  border-radius: var(--radius);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  text-align: center;
+  box-shadow: var(--shadow-hover);
+}
+
+.confirm-dialog[open] {
+  animation: modalIn 0.3s ease-out;
+}
+
+/* ::backdrop은 :root 변수를 못 읽는 브라우저가 있어 값을 직접 씀 (= --color-text 반투명) */
+.confirm-dialog::backdrop {
+  background-color: rgba(47, 58, 47, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.confirm-dialog__title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.confirm-dialog__text {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.confirm-dialog__actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 1024px) {
+  .mypage {
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .menu-grid--fav {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 모바일: 프로필 위, 가로 탭, 내용 아래 */
+@media (max-width: 768px) {
+  .mypage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding-top: 8px;
+    padding-bottom: 64px;
+  }
+
+  .mypage__side {
+    position: static;
+    padding: 20px 16px 8px;
+  }
+
+  .profile-card {
+    flex-direction: row;
+    gap: 16px;
+    text-align: left;
+  }
+
+  .avatar--lg {
+    width: 64px;
+    height: 64px;
+    font-size: 26px;
+  }
+
+  .profile-card__text {
+    min-width: 0;
+  }
+
+  .profile-card__name {
+    margin-top: 0;
+    font-size: 18px;
+  }
+
+  .profile-card__meta {
+    justify-content: flex-start;
+    margin-top: 6px;
+  }
+
+  /* 가로로 밀 수 있는 탭 */
+  .mypage__tabs {
+    flex-direction: row;
+    gap: 8px;
+    margin: 18px -16px 0;
+    padding: 0 16px 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .mypage__tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mypage__tab {
+    flex-shrink: 0;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .mypage__tab[aria-current="true"] {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-white);
+  }
+
+  .mypage__tab[aria-current="true"] .mypage__count {
+    background-color: var(--color-white);
+    color: var(--color-accent-dark);
+  }
+
+  .mypage__account {
+    justify-content: flex-end;
+    margin-top: 10px;
+    padding-top: 4px;
+    border-top: 0;
+  }
+
+  .panel__title {
+    margin-bottom: 20px;
+  }
+
+  .stamp-card {
+    padding: 22px 18px 20px;
+  }
+
+  .stamp-grid {
+    gap: 10px;
+  }
+
+  .settings-block {
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .menu-grid--fav {
+    grid-template-columns: 1fr;
+  }
+
+  .stamp {
+    font-size: 12px;
+  }
+
+  .stamp.is-reward {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .stamp.is-filled,
+  .confirm-dialog[open] {
+    animation: none;
+  }
+}

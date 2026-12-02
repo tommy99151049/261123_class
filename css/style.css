@@ -17,7 +17,12 @@
   --text-shadow-photo: 0 2px 12px rgba(30, 40, 30, 0.35);
   --color-sparkle: #FFF8E7;
   --color-sparkle-glow: rgba(255, 244, 214, 0.7);
+  --color-border: #D5DACB;            /* 입력칸 테두리 */
+  --color-error: #B4443C;             /* 입력 오류 글자 */
+  --color-error-bg: rgba(180, 68, 60, 0.08);
+  --focus-ring: 0 0 0 3px rgba(138, 154, 123, 0.3); /* 입력칸 선택 시 세이지 그린 테두리 */
   --color-marker: #E5484D;
+  --color-heart: #E0565B;             /* 찜(♥) 표시 */
   --color-marker-fill: rgba(229, 72, 77, 0.12);
 
   /* 글꼴 */
@@ -196,11 +201,62 @@ button:focus-visible {
   font-size: 34px;
   font-weight: 700;
   line-height: 1;
+  white-space: nowrap; /* 'Mellow Bean'이 두 줄로 나뉘지 않게 */
+  flex-shrink: 0;
+}
+
+.header__nav {
+  margin-left: auto;
 }
 
 .header__nav ul {
   display: flex;
   gap: 40px;
+}
+
+/* 오른쪽 끝: 로그인 버튼 + (모바일) 햄버거 */
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 36px;
+}
+
+.header__auth {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.header__auth-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* 로그인 / 로그아웃 버튼: 글자색을 따라가는 테두리 알약 버튼 */
+.header__auth-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 18px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+@media (hover: hover) {
+  .header__auth-btn:hover {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-white);
+  }
 }
 
 .header__nav a {
@@ -407,28 +463,136 @@ button:focus-visible {
 }
 
 /* ---------- 4-4. Menu ---------- */
+/* 메뉴 목록: 한 줄 4칸, 넘치면 다음 줄로 (카드는 js/menu.js가 채움) */
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 28px;
 }
 
+.menu-grid > li {
+  position: relative; /* ♡ 버튼을 카드 위에 겹쳐 올리기 위해 */
+  display: flex;
+}
+
+/* ---------- ♡ 찜 버튼 (js/favorites.js) ---------- */
+.fav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  transition: transform 0.2s var(--ease), color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.fav-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.fav-btn path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  transition: fill 0.2s var(--ease);
+}
+
+.fav-btn[aria-pressed="true"] {
+  color: var(--color-heart);
+}
+
+.fav-btn[aria-pressed="true"] path {
+  fill: currentColor;
+}
+
+.fav-btn[aria-pressed="true"] svg {
+  animation: heartPop 0.35s ease-out;
+}
+
+@keyframes heartPop {
+  50% { transform: scale(1.25); }
+}
+
+.fav-btn:disabled {
+  cursor: wait;
+}
+
+/* 카드 사진 오른쪽 위 동그라미 */
+.fav-btn--card {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-white);
+  box-shadow: var(--shadow);
+  animation: cardIn 0.6s ease-out backwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* 팝업 가격 옆 알약 버튼 */
+.fav-btn--modal {
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-white);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.fav-btn--modal[aria-pressed="true"] {
+  border-color: var(--color-heart);
+}
+
+@media (hover: hover) {
+  .fav-btn:not(:disabled):hover {
+    color: var(--color-heart);
+  }
+
+  .fav-btn--card:not(:disabled):hover {
+    transform: scale(1.08);
+  }
+}
+
+/* 메뉴 카드 = 누르면 팝업이 열리는 버튼 */
 .menu-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
   background-color: var(--color-white);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   overflow: hidden;
-  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease),
-              opacity 0.8s ease-out;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  /* 카드가 차례로 부드럽게 나타남 (--i: 페이지 안 순서) */
+  animation: cardIn 0.6s ease-out backwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(16px); }
 }
 
 @media (hover: hover) {
-  .menu-card.is-visible:hover {
+  .menu-card:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-hover);
   }
 
-  .menu-card:hover .menu-card__image img {
+  .menu-card:hover .menu-card__img {
     transform: scale(1.05);
   }
 }
@@ -437,7 +601,8 @@ button:focus-visible {
   overflow: hidden;
 }
 
-.menu-card__image img {
+.menu-card__img {
+  display: block;
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
@@ -445,22 +610,28 @@ button:focus-visible {
 }
 
 .menu-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   padding: 20px 22px 24px;
 }
 
 .menu-card__name {
+  display: block;
   font-size: 19px;
   font-weight: 700;
   line-height: 1.4;
 }
 
 .menu-card__en {
+  display: block;
   font-size: 13px;
   color: var(--color-accent-dark);
   letter-spacing: 0.04em;
 }
 
 .menu-card__desc {
+  display: block;
   font-size: 14px;
   line-height: 1.6;
   color: var(--color-text-muted);
@@ -468,10 +639,210 @@ button:focus-visible {
 }
 
 .menu-card__price {
+  display: block;
+  margin-top: auto; /* 같은 줄 카드끼리 가격 높이를 맞춤 */
   font-size: 16px;
   font-weight: 700;
   padding-top: 12px;
   border-top: 1px solid var(--color-bg-alt);
+}
+
+/* 사진이 없거나 못 불러올 때 */
+.menu-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg-alt);
+  color: var(--color-accent-dark);
+  font-family: var(--font-hand-en);
+  font-size: 26px;
+}
+
+/* 불러오는 중 / 오류 안내 */
+.menu-status {
+  text-align: center;
+  color: var(--color-text-muted);
+  padding: 48px 0;
+}
+
+.menu-status.is-error {
+  color: var(--color-accent-dark);
+}
+
+/* 페이지 번호: 메뉴가 12개를 넘으면 나타남 */
+.menu-pager {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 56px;
+}
+
+.menu-pager[hidden] {
+  display: none;
+}
+
+.menu-pager__btn {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.menu-pager__btn[aria-current="page"] {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  cursor: default;
+}
+
+.menu-pager__btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .menu-pager__btn:not(:disabled):not([aria-current="page"]):hover {
+    background-color: var(--color-bg);
+  }
+}
+
+/* ---------- 4-4-1. 메뉴 상세 팝업 ---------- */
+html.modal-open {
+  overflow: hidden; /* 팝업이 열려 있는 동안 뒤 페이지 스크롤 막기 */
+}
+
+.menu-modal {
+  width: min(760px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: var(--shadow-hover);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.menu-modal[open] {
+  animation: modalIn 0.35s ease-out;
+}
+
+/* ::backdrop은 :root 변수를 못 읽는 브라우저가 있어 값을 직접 씀 (= --color-text 반투명) */
+.menu-modal::backdrop {
+  background-color: rgba(47, 58, 47, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+}
+
+.menu-modal__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.menu-modal__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.menu-modal__body {
+  display: flex;
+  flex-direction: column;
+  padding: 48px 36px 36px;
+}
+
+.menu-modal__en {
+  font-family: var(--font-hand-en);
+  font-size: 28px;
+  line-height: 1.1;
+  color: var(--color-accent-dark);
+}
+
+.menu-modal__name {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 4px 0 16px;
+}
+
+.menu-modal__desc {
+  color: var(--color-text-muted);
+}
+
+.menu-modal__detail {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-bg-alt);
+  font-size: 15px;
+  white-space: pre-line; /* SQL에 입력한 줄바꿈을 그대로 표시 */
+}
+
+.menu-modal__price {
+  margin-top: auto;
+  padding-top: 24px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* 팝업 맨 아래: 가격 + ♡ 찜 버튼 */
+.menu-modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.menu-modal__footer .menu-modal__price {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.menu-modal [hidden] {
+  display: none;
+}
+
+.menu-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--color-white);
+  color: var(--color-text);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: background-color 0.3s var(--ease);
+}
+
+@media (hover: hover) {
+  .menu-modal__close:hover {
+    background-color: var(--color-bg-alt);
+  }
 }
 
 /* ---------- 4-5. Space ---------- */
@@ -636,7 +1007,7 @@ button:focus-visible {
     gap: 24px;
   }
 
-  .menu-card__image img {
+  .menu-card__img {
     aspect-ratio: 1 / 1;
   }
 
@@ -679,7 +1050,19 @@ button:focus-visible {
     display: flex;
   }
 
+  .header__actions {
+    margin-left: auto;
+    gap: 4px;
+  }
+
+  .header__auth-btn {
+    height: 34px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
   .header__nav {
+    margin-left: 0;
     position: absolute;
     top: var(--header-height);
     left: 0;
@@ -767,11 +1150,82 @@ button:focus-visible {
   .space__caption br {
     display: none;
   }
+
+  .menu-pager {
+    margin-top: 40px;
+  }
+
+  /* 팝업: 사진 위, 글 아래 */
+  .menu-modal__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-modal__img {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .menu-modal__body {
+    padding: 24px 20px 28px;
+  }
+
+  .menu-modal__en {
+    font-size: 24px;
+  }
+
+  .menu-modal__name {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .menu-modal__price {
+    font-size: 20px;
+    padding-top: 20px;
+  }
 }
 
 /* 휴대폰 세로: 480px 이하
    메뉴 카드를 '왼쪽 사진 + 오른쪽 글' 가로형으로 바꿔 한눈에 4개가 보이게 */
 @media (max-width: 480px) {
+  /* 좁은 화면에서는 'OO님' 글자를 숨기고 [마이페이지] [로그아웃] 버튼만 작게 */
+  .header__auth-name {
+    display: none;
+  }
+
+  .header__logo {
+    font-size: 28px;
+  }
+
+  .header__auth {
+    gap: 6px;
+  }
+
+  .header__auth-btn {
+    height: 32px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+
+  .header__toggle {
+    width: 40px;
+    padding: 10px 8px;
+  }
+
+  /* 가로형 카드: ♡를 사진(130px) 오른쪽 위에 */
+  .fav-btn--card {
+    top: 8px;
+    right: auto;
+    left: 88px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .fav-btn--card svg {
+    width: 17px;
+    height: 17px;
+  }
+
   .menu-grid {
     grid-template-columns: 1fr;
     gap: 14px;
@@ -782,7 +1236,7 @@ button:focus-visible {
     grid-template-columns: 130px 1fr;
   }
 
-  .menu-card__image img {
+  .menu-card__img {
     aspect-ratio: auto;
     height: 100%;
     min-height: 150px;
@@ -807,6 +1261,28 @@ button:focus-visible {
     grid-template-columns: 72px 1fr;
     gap: 12px;
     font-size: 15px;
+  }
+}
+
+/* 아주 좁은 휴대폰(360px 이하): 로그인 후 버튼 2개가 들어가도록 더 작게 */
+@media (max-width: 360px) {
+  .header__logo {
+    font-size: 23px;
+  }
+
+  .header__auth {
+    gap: 4px;
+  }
+
+  .header__auth-btn {
+    height: 30px;
+    padding: 0 8px;
+    font-size: 11.5px;
+  }
+
+  .header__toggle {
+    width: 36px;
+    padding: 10px 6px;
   }
 }
 
